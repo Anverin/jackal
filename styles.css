@@ -1,0 +1,289 @@
+body {
+    background-color: #332f2f;
+    position: relative;
+}
+
+.cards {
+    margin: 200px auto;
+    display: grid;
+    gap: 10px;
+    padding: 50px;
+    background-image: url("images/water.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 6px;
+}
+
+.card {
+    display: grid;
+    grid-template-columns: repeat(4, 12px);
+    grid-template-rows: repeat(3, 15px);
+    grid-auto-flow: column;
+    width: 50px;
+    height: 50px;
+    background-color: #3c7e7e;
+    border: 2px solid #2b5959;
+    border-radius: 4px;
+    position: relative;
+}
+
+/*чтобы предметы отображались справа и снизу вверх*/
+.card>div:nth-child(1), .card>div:nth-child(4), .card>div:nth-child(7), .card>div:nth-child(10) {
+    grid-row-start: 3;
+}
+
+.card>div:nth-child(2), .card>div:nth-child(5), .card>div:nth-child(8), .card>div:nth-child(11)  {
+    grid-row-start: 2;
+}
+
+.card>div:nth-child(3), .card>div:nth-child(6), .card>div:nth-child(9), .card>div:nth-child(12)  {
+    grid-row-start: 1;
+}
+
+.card>div:nth-child(1), .card>div:nth-child(2), .card>div:nth-child(3) {
+    grid-column-start: 4;
+}
+
+.card>div:nth-child(4), .card>div:nth-child(5), .card>div:nth-child(6) {
+    grid-column-start: 3;
+}
+
+.card>div:nth-child(7), .card>div:nth-child(8), .card>div:nth-child(9) {
+    grid-column-start: 2;
+}
+
+.card>div:nth-child(10), .card>div:nth-child(11), .card>div:nth-child(12) {
+    grid-column-start: 1;
+}
+
+.normal {
+    background-color: #a28858;
+    border: 2px solid #5b4931;
+    background-image: url(images/palm.png);
+    background-size: cover;
+}
+
+.animation-card {
+    animation: ease-in-out 0.4s;
+    animation-name: turnCard;
+}
+
+@keyframes turnCard {
+    from {
+        transform: rotateY(0deg);
+    }
+
+    to {
+        transform: rotateY(180deg);
+    }
+}
+
+.pirate-card::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50px;
+    height: 50px;
+    content: '';
+    background-image: url(images/pirate.png);
+    background-size: cover;
+    animation: ease-in-out 0.25s;
+    animation-name: appearance;
+    z-index: 10;
+}
+
+@keyframes appearance {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.crocodile {
+    background-color: #a28858;
+    border: 2px solid #5b4931;
+    background-image: url(images/crocodile.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.puddle {
+    background-color: #a28858;
+    border: 2px solid #5b4931;
+    background-image: url(images/puddle.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.arrow-down {
+    background-color: #a28858;
+    border: 2px solid #5b4931;
+    background-image: url(images/arrow-down.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.coin {
+    background-color: #a28858;
+    border: 2px solid #5b4931;
+    background-image: url(images/coin.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/*класс для отображения лежащих на карточке предметов*/
+.depot > div {
+    display: none;
+}
+
+.mini-coin {
+    background-image: url(images/coin.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    /*position: absolute;*/
+    /*bottom: 0;*/
+    /*right: 0;*/
+    width: 20px;
+    height: 20px;
+    z-index: 15;
+}
+
+.mini-cart {
+    background-image: url(images/cart.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 20px;
+    height: 20px;
+    z-index: 15;
+}
+
+.gun-left {
+    background-color: #a28858;
+    border: 2px solid #5b4931;
+    background-image: url(images/gun-left.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.horizontal-double-arrow, .vertical-double-arrow {
+    background-color: #a28858;
+    border: 2px solid #5b4931;
+    /*background-image: url(images/horizontal-double-arrow.png);*/
+    /*background-size: contain;*/
+    /*background-repeat: no-repeat;*/
+    /*background-position: center;*/
+    position: relative;
+}
+
+.horizontal-double-arrow::before {
+    background-image: url(images/horizontal-double-arrow.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50px;
+    height: 50px;
+    content: '';
+}
+
+/*.vertical-double-arrow {*/
+/*    background-color: #a28858;*/
+/*    border: 2px solid #5b4931;*/
+/*    position: relative;*/
+/*}*/
+
+.vertical-double-arrow::before {
+    background-image: url(images/horizontal-double-arrow.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50px;
+    height: 50px;
+    content: '';
+    transform: rotate(90deg);
+}
+
+.arrow-4s {
+    background-color: #a28858;
+    border: 2px solid #5b4931;
+    background-image: url(images/arrow-4s.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.trap {
+    background-image: url(images/trap.jpg);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.trap3 {
+    background-image: url(images/trap3.jpg);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.water {
+    background: transparent;
+    border: 2px solid transparent;
+}
+
+.twinkle-card {
+    border: 2px solid #ffff70;
+}
+
+@keyframes twinkling {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.ship {
+    background-image: url(images/ship.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+}
+
+.ship::before {
+    position: absolute;
+    content: attr(coins-num);
+    width: 25px;
+    height: 25px;
+    background-color: transparent;
+    color: white;
+    text-align: center;
+    font-size: 22px;
+    box-sizing: border-box;
+    top: -10px;
+    right: -15px;
+}
